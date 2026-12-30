@@ -35,18 +35,31 @@
             Sign in to access your hospital dashboard.
         </p>
 
-        {% if error %}
-        <div class="error-message">{{ error }}</div>
-        {% endif %}
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% for category, message in messages %}
+          <div class="notice notice-{{ category }}" role="alert">
+              {{ message }}
+          </div>
+          {% endfor %}
+        {% endwith %}
 
         <form method="POST" action="{{ url_for('login') }}">
-            <label for="email">Email Address</label>
-            <input type="email" id="email" name="email"
-                   placeholder="Enter your email" required>
+            <label for="identifier">Email or Phone Number</label>
+            <input type="text" id="identifier" name="identifier"
+                   placeholder="Enter your email or registered phone number"
+                   autocomplete="username" required>
 
             <label for="password">Password</label>
-            <input type="password" id="password" name="password"
-                   placeholder="Enter your password" required>
+            <div class="password-input-wrap">
+                <input type="password" id="password" name="password"
+                       placeholder="Enter your password"
+                       autocomplete="current-password" required>
+                <button class="password-toggle" type="button"
+                        aria-label="Show password" aria-pressed="false"
+                        data-password-toggle>
+                    Show
+                </button>
+            </div>
 
             <button type="submit">Login to Your Account</button>
         </form>
@@ -55,22 +68,12 @@
             Don't have an account?
             <a href="{{ url_for('register') }}">Register here</a>
             <br><br>
-            <a href="{{ url_for('index') }}">← Back to Home</a>
-            <form method="POST" action="{{ url_for('login') }}">
-    <label>Email</label>
-    <input type="email" name="email" required>
-
-    <label>Password</label>
-    <input type="password" name="password" required>
-
-    <button type="submit">Login</button>
-</form>
-
-<a href="{{ url_for('home') }}">Back to Home</a>
+            <a href="{{ url_for('home') }}">← Back to Home</a>
         </div>
     </section>
 
 </div>
 
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
 </body>
 </html>

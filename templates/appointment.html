@@ -19,30 +19,27 @@
         {% endwith %}
 
         <form method="POST">
-            <label>Patient</label>
-            <select name="patient_id" required>
-                <option value="">Select patient</option>
-                {% for patient in patients %}
-                <option value="{{ patient.id }}">{{ patient.name }}</option>
-                {% endfor %}
-            </select>
+            <p>Patient: <strong>{{ patient_name }}</strong></p>
 
             <label>Department</label>
             <select name="department" required>
-                <option>General Medicine</option>
-                <option>Cardiology</option>
-                <option>Dermatology</option>
+                <option value="">Select department</option>
+                {% for department in departments %}
+                <option value="{{ department }}">{{ department }}</option>
+                {% endfor %}
             </select>
 
             <label>Doctor</label>
             <select name="doctor" required>
-                <option>Dr. Rao</option>
-                <option>Dr. Kumar</option>
-                <option>Dr. Priya</option>
+                <option value="">Select doctor</option>
+                {% for doctor in doctors %}
+                <option value="{{ doctor }}">{{ doctor }}</option>
+                {% endfor %}
             </select>
 
             <label>Appointment date</label>
-            <input type="date" name="appointment_date" required>
+            <input type="date" name="appointment_date"
+                   min="{{ min_appointment_date }}" required>
 
             <p>Demo OP registration fee: ₹200</p>
             <button type="submit">Continue to Payment</button>

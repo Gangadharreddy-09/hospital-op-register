@@ -11,12 +11,36 @@
     <main class="form-card">
         <h1>Demo Payment</h1>
         <p>Appointment: OP-{{ booking.id }}</p>
+        <p>Patient ID: {{ booking.patient_id }}</p>
         <p>Patient: {{ booking.name }}</p>
         <h2>Amount: ₹{{ "%.2f"|format(booking.fee) }}</h2>
 
-        <p>This is a simulated payment. No money will be transferred.</p>
+        <section class="external-payment-options">
+            <h2>Open a payment provider</h2>
+            <p>
+                These links open public provider websites. They do not include
+                this appointment's amount or confirm a payment to this app.
+            </p>
+            <div class="payment-provider-links">
+                <a class="payment-provider-link"
+                   href="https://business.phonepe.com/payment-link"
+                   target="_blank" rel="noopener noreferrer">PhonePe</a>
+                <a class="payment-provider-link"
+                   href="https://paytm.com/"
+                   target="_blank" rel="noopener noreferrer">Paytm</a>
+                <a class="payment-provider-link"
+                   href="https://pay.google.com/"
+                   target="_blank" rel="noopener noreferrer">Google Pay</a>
+            </div>
+        </section>
 
-        <form method="POST">
+        <p class="demo-payment-note">
+            Demo only: the buttons below update this app's simulated payment
+            records. They do not verify PhonePe, Paytm, or Google Pay payments.
+        </p>
+
+        <form method="POST"
+              action="{{ url_for('payment', appointment_id=booking.id) }}">
             <button name="outcome" value="success">
                 Simulate Successful Payment
             </button>

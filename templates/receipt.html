@@ -12,6 +12,7 @@
         <h1>Hospital OP Receipt</h1>
 
         <p><strong>OP Number:</strong> OP-{{ booking.id }}</p>
+        <p><strong>Patient ID:</strong> {{ booking.patient_id }}</p>
         <p><strong>Patient:</strong> {{ booking.name }}</p>
         <p><strong>Email:</strong> {{ booking.email }}</p>
         <p><strong>Department:</strong> {{ booking.department }}</p>
@@ -19,6 +20,11 @@
         <p><strong>Date:</strong> {{ booking.appointment_date }}</p>
         <p><strong>Fee:</strong> ₹{{ "%.2f"|format(booking.fee) }}</p>
         <p><strong>Payment status:</strong> {{ booking.payment_status }}</p>
+        {% if booking.transaction_reference %}
+        <p><strong>Demo transaction reference:</strong>
+            {{ booking.transaction_reference }}</p>
+        <p>This reference records a simulation only; no money was transferred.</p>
+        {% endif %}
 
         {% if booking.verification_hash %}
         <p><strong>Verification hash:</strong></p>
@@ -26,8 +32,8 @@
         <p>Currently a demo hash, not yet a blockchain transaction.</p>
         {% endif %}
 
-        <button onclick="window.print()">Print Receipt</button>
-        <a href="/">Return Home</a>
+        <button type="button" onclick="window.print()">Print Receipt</button>
+        <a href="{{ url_for('dashboard') }}">Return to Dashboard</a>
     </main>
 </body>
 </html>

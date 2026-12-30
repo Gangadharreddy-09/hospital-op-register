@@ -5,6 +5,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Hospital OP Dashboard</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
     <style>
         body {
             margin: 0;
@@ -63,10 +65,46 @@
 
     <main>
         <section class="card">
-            <h2>Welcome, {{ session.get('patient_name', 'Patient') }}!</h2>
+            <h2>Welcome, {{ patient.name }}!</h2>
             <p>Manage your outpatient appointments here.</p>
             <a href="{{ url_for('appointment') }}">Book Appointment</a>
             <a href="{{ url_for('logout') }}">Logout</a>
+        </section>
+
+        <section class="card">
+            <h2>Patient Profile</h2>
+            <div class="patient-profile">
+                {% if patient.photo_filename %}
+                <img class="patient-photo"
+                     src="{{ url_for('patient_photo') }}"
+                     alt="Patient photo">
+                {% else %}
+                <div class="patient-photo patient-photo-placeholder"
+                     aria-label="No patient photo uploaded">No photo</div>
+                {% endif %}
+                <dl class="patient-details">
+                    <dt>Patient ID</dt>
+                    <dd>{{ patient.patient_id }}</dd>
+                    <dt>Name</dt>
+                    <dd>{{ patient.name }}</dd>
+                    <dt>Email</dt>
+                    <dd>{{ patient.email }}</dd>
+                    <dt>Phone</dt>
+                    <dd>{{ patient.phone }}</dd>
+                    <dt>Date of birth</dt>
+                    <dd>{{ patient.date_of_birth }}</dd>
+                    <dt>Address</dt>
+                    <dd>{{ patient.address }}</dd>
+                    <dt>Emergency contact</dt>
+                    <dd>{{ patient.emergency_contact }}</dd>
+                    <dt>Blood group</dt>
+                    <dd>{{ patient.blood_group }}</dd>
+                    <dt>Father</dt>
+                    <dd>{{ patient.father_name or 'Not provided' }}</dd>
+                    <dt>Mother</dt>
+                    <dd>{{ patient.mother_name or 'Not provided' }}</dd>
+                </dl>
+            </div>
         </section>
 
         <section class="card">
@@ -81,6 +119,7 @@
                         <th>Date</th>
                         <th>Fee</th>
                         <th>Payment</th>
+                        <th>Action</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -91,12 +130,62 @@
                         <td>{{ appointment['appointment_date'] }}</td>
                         <td>₹{{ appointment['fee'] }}</td>
                         <td>{{ appointment['payment_status'] }}</td>
+                        <td>
+                            {% if appointment['payment_status'] == 'Paid' %}
+                            <a href="{{ url_for('receipt', appointment_id=appointment['id']) }}">
+                                View Receipt
+                            </a>
+                            {% else %}
+                            <a href="{{ url_for('payment', appointment_id=appointment['id']) }}">
+                                Complete Demo Payment
+                            </a>
+                            {% endif %}
+                        </td>
                     </tr>
                     {% endfor %}
                 </tbody>
             </table>
             {% else %}
             <p class="empty">You have no appointments yet. Book your first appointment above.</p>
+            {% endif %}
+        </section>
+
+        <section class="card">
+            <h2>Demo Payment Transactions</h2>
+            {% if transactions %}
+            <div class="table-scroll">
+                <table class="transaction-table">
+                    <thead>
+                        <tr>
+                            <th>Appointment</th>
+                            <th>Department</th>
+                            <th>Date</th>
+                            <th>Amount</th>
+                            <th>Status</th>
+                            <th>Demo reference</th>
+                            <th>Recorded</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for transaction in transactions %}
+                        <tr>
+                            <td>OP-{{ transaction['appointment_id'] }}</td>
+                            <td>{{ transaction['department'] }}</td>
+                            <td>{{ transaction['appointment_date'] }}</td>
+                            <td>₹{{ "%.2f"|format(transaction['amount']) }}</td>
+                            <td>{{ transaction['status'] }}</td>
+                            <td>{{ transaction['transaction_reference'] or 'Pending' }}</td>
+                            <td>{{ transaction['created_at'] }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            <p class="privacy-note">
+                These are simulated records, not real payment transactions.
+            </p>
+            {% else %}
+            <p class="empty">No payment transactions recorded yet.</p>
             {% endif %}
         </section>
     </main>

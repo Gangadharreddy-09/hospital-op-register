@@ -11,26 +11,68 @@
     <main class="form-card">
         <h1>Patient Registration</h1>
 
-        {% with messages = get_flashed_messages() %}
-          {% for message in messages %}
-            <p class="notice">{{ message }}</p>
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% for category, message in messages %}
+            <p class="notice notice-{{ category }}">{{ message }}</p>
           {% endfor %}
         {% endwith %}
 
-        <form method="POST">
-            <label>Full name</label>
-            <input name="name" required maxlength="100">
+        <form method="POST" enctype="multipart/form-data">
+            <label for="name">Full name</label>
+            <input id="name" name="name" required maxlength="100">
 
-            <label>Email</label>
-            <input type="email" name="email" required maxlength="254">
+            <label for="email">Email</label>
+            <input id="email" type="email" name="email"
+                   required maxlength="254">
 
-            <label>Password (minimum 8 characters)</label>
-            <input type="password" name="password"
+            <label for="password">Password (minimum 8 characters)</label>
+            <input id="password" type="password" name="password"
                    minlength="8" required>
+
+            <label for="phone">Phone number</label>
+            <input id="phone" type="tel" name="phone"
+                   maxlength="30" required>
+
+            <label for="date_of_birth">Date of birth</label>
+            <input id="date_of_birth" type="date" name="date_of_birth"
+                   max="{{ max_birth_date }}" required>
+
+            <label for="address">Address</label>
+            <textarea id="address" name="address" maxlength="500"
+                      rows="3" required></textarea>
+
+            <label for="emergency_contact">Emergency contact</label>
+            <input id="emergency_contact" type="tel"
+                   name="emergency_contact" maxlength="30" required>
+
+            <label for="blood_group">Blood group</label>
+            <select id="blood_group" name="blood_group" required>
+                <option value="">Select blood group</option>
+                {% for blood_group in blood_groups %}
+                <option value="{{ blood_group }}">{{ blood_group }}</option>
+                {% endfor %}
+            </select>
+
+            <label for="father_name">Father's name</label>
+            <input id="father_name" name="father_name" maxlength="100">
+
+            <label for="mother_name">Mother's name</label>
+            <input id="mother_name" name="mother_name" maxlength="100">
+
+            <label for="photo">Patient photo (optional)</label>
+            <input id="photo" type="file" name="photo"
+                   accept="image/jpeg,image/png,image/webp">
+            <p class="privacy-note">
+                JPG, PNG, or WebP up to 5 MB. Stored privately on this server,
+                not on the blockchain.
+            </p>
 
             <button type="submit">Register Patient</button>
         </form>
 
+        <p class="patient-id-note">
+            A patient ID will be generated automatically after registration.
+        </p>
         <a href="/">Back to Home</a>
     </main>
 </body>
